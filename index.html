@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLAAM Clinic — Estética Avançada Premium em São Paulo</title>
+<meta name="description" content="GLAAM Clinic, estética avançada premium nos Jardins, São Paulo. Harmonização facial, bioestimuladores, laser, skinbooster e protocolos personalizados. Agende sua avaliação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf7f1;
+  --bg-soft:#f5ecdf;
+  --champagne:#efe2cf;
+  --nude:#e3cbb2;
+  --nude-soft:#f1e4d3;
+  --gold:#b08a4f;
+  --gold-dark:#8f6d38;
+  --gold-light:#d6b77c;
+  --ink:#2d2118;
+  --ink-soft:#5d4c3d;
+  --muted:#857262;
+  --line:#e5d5bf;
+  --white:#fffdf9;
+  --dark:#241a12;
+  --success:#3e7a52;
+  --radius:22px;
+  --shadow:0 24px 60px rgba(90,63,32,.14);
+  --shadow-soft:0 14px 36px rgba(90,63,32,.10);
+  --header-h:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 18px)}
+body{
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+ul{list-style:none}
+::selection{background:var(--nude);color:var(--ink)}
+
+/* Container único: header, hero e todas as seções compartilham a mesma largura e respiro lateral */
+.container{
+  width:100%;
+  max-width:1180px;
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:20px;
+  padding-right:20px;
+}
+@media(min-width:768px){
+  .container{padding-left:32px;padding-right:32px}
+}
+
+/* ---------- Header ---------- */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(251,247,241,.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease,box-shadow .3s ease,background .3s ease;
+}
+.header.scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px rgba(90,63,32,.08);background:rgba(251,247,241,.96)}
+.header-inner{
+  height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.logo{display:flex;flex-direction:column;line-height:1;flex-shrink:0}
+.logo-name{
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.85rem;font-weight:600;letter-spacing:.32em;color:var(--ink);
+}
+.logo-name span{color:var(--gold)}
+.logo-sub{font-size:.58rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.nav{display:none;align-items:center;gap:30px}
+.nav a{font-size:.86rem;font-weight:600;color:var(--ink-soft);position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--gold);transition:width .3s ease}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{width:100%}
+.header-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.header-insta{display:none;font-size:.82rem;font-weight:700;color:var(--gold-dark)}
+.header-insta:hover{text-decoration:underline}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:none;border-radius:999px;
+  padding:13px 26px;
+  font-size:.9rem;font-weight:700;letter-spacing:.01em;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+  text-align:center;white-space:nowrap;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));
+  color:#fff;box-shadow:0 12px 26px rgba(176,138,79,.35);
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(176,138,79,.42)}
+.btn-outline{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+.btn-outline:hover{background:var(--nude-soft);transform:translateY(-2px)}
+.btn-dark{background:var(--dark);color:var(--champagne)}
+.btn-dark:hover{background:#37281b;transform:translateY(-2px)}
+.btn-sm{padding:10px 20px;font-size:.84rem}
+.menu-btn{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  border:1px solid var(--line);background:var(--white);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s ease,opacity .3s ease}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{
+  display:none;
+  border-top:1px solid var(--line);
+  background:rgba(251,247,241,.98);
+  padding-top:10px;padding-bottom:20px;
+}
+.mobile-nav.open{display:block}
+.mobile-nav a{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:13px 2px;font-weight:600;color:var(--ink-soft);
+  border-bottom:1px solid var(--nude-soft);
+}
+.mobile-nav a:last-of-type{border-bottom:none}
+.mobile-nav .btn{width:100%;margin-top:14px}
+@media(min-width:1024px){
+  .nav{display:flex}
+  .menu-btn{display:none}
+  .header-insta{display:inline}
+  .mobile-nav{display:none!important}
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  padding-top:calc(var(--header-h) + 44px);
+  padding-bottom:64px;
+  background:
+    radial-gradient(560px 380px at 88% 8%,rgba(214,183,124,.30),transparent 65%),
+    radial-gradient(480px 360px at -10% 90%,rgba(227,203,178,.45),transparent 65%),
+    linear-gradient(180deg,#fdf9f3 0%,var(--bg) 100%);
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.72rem;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-dark);
+  margin-bottom:20px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(2.55rem,9.5vw,4.4rem);
+  font-weight:500;line-height:1.06;letter-spacing:-.01em;
+  margin-bottom:22px;
+}
+.hero h1 em{font-style:italic;color:var(--gold-dark)}
+.hero-lead{font-size:1.04rem;color:var(--ink-soft);max-width:520px;margin-bottom:30px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+.hero-ctas .btn{flex:1 1 auto}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+  border-top:1px solid var(--line);padding-top:24px;max-width:540px;
+}
+.stat strong{
+  display:block;font-family:"Cormorant Garamond",serif;
+  font-size:1.65rem;font-weight:600;line-height:1.1;color:var(--ink);
+}
+.stat span{font-size:.74rem;font-weight:600;color:var(--muted);line-height:1.35;display:block;margin-top:3px}
+.hero-media{position:relative;min-width:0}
+.hero-media::before{
+  content:"";position:absolute;inset:-16px auto auto -16px;
+  width:46%;height:46%;
+  border-top:1px solid var(--gold-light);border-left:1px solid var(--gold-light);
+  border-top-left-radius:160px 160px;pointer-events:none;
+}
+.hero-photo{
+  width:100%;height:460px;object-fit:cover;object-position:center 22%;
+  border-radius:200px 200px 26px 26px;
+  box-shadow:var(--shadow);
+}
+.hero-card{
+  position:absolute;left:14px;right:14px;bottom:16px;
+  background:rgba(255,253,249,.94);backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:18px;
+  padding:16px 18px;box-shadow:var(--shadow-soft);
+  display:flex;align-items:center;gap:14px;
+}
+.hero-card .stars{color:var(--gold);letter-spacing:2px;font-size:.85rem;line-height:1}
+.hero-card p{font-size:.83rem;color:var(--ink-soft);line-height:1.45}
+.hero-card p strong{color:var(--ink)}
+.hero-badge{
+  position:absolute;top:20px;right:14px;
+  background:var(--dark);color:var(--champagne);
+  font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  padding:9px 14px;border-radius:999px;box-shadow:var(--shadow-soft);
+}
+@media(min-width:640px){
+  .hero-ctas .btn{flex:0 1 auto}
+  .hero-card{left:22px;right:auto;max-width:360px}
+}
+@media(min-width:1024px){
+  .hero{padding-top:calc(var(--header-h) + 72px);padding-bottom:96px}
+  .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px}
+  .hero-photo{height:600px}
+}
+
+/* ---------- Prova social ---------- */
+.proof{
+  background:var(--dark);color:var(--champagne);
+  padding-top:26px;padding-bottom:26px;
+}
+.proof-inner{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:12px 34px;text-align:center;
+}
+.proof-item{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d9c6a8}
+.proof-item b{color:#fff;font-family:"Cormorant Garamond",serif;font-size:1.25rem;letter-spacing:.02em;text-transform:none;margin-right:6px}
+.proof-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+/* ---------- Seções ---------- */
+.section{padding-top:76px;padding-bottom:76px}
+.section-soft{background:linear-gradient(180deg,var(--bg-soft),#f8f0e3)}
+.section-head{max-width:680px;margin-bottom:44px}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head.center .eyebrow{justify-content:center}
+.section-head.center .eyebrow::after{content:"";width:34px;height:1px;background:var(--gold)}
+.section-head h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(2.1rem,6.5vw,3.1rem);
+  font-weight:500;line-height:1.12;margin-bottom:14px;
+}
+.section-head h2 em{font-style:italic;color:var(--gold-dark)}
+.section-head p{color:var(--ink-soft);font-size:.99rem}
+@media(min-width:1024px){.section{padding-top:104px;padding-bottom:104px}}
+
+/* ---------- Serviços ---------- */
+.services-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.service-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;cursor:pointer;min-width:0;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+  display:flex;flex-direction:column;
+}
+.service-card:hover,.service-card:focus-visible{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--gold-light);outline:none}
+.service-card.selected{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-light),var(--shadow-soft)}
+.service-media{position:relative;height:190px;overflow:hidden;flex-shrink:0}
+.service-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.service-card:hover .service-media img{transform:scale(1.06)}
+.service-tag{
+  position:absolute;top:14px;left:14px;
+  background:rgba(36,26,18,.82);color:var(--champagne);
+  font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  padding:7px 12px;border-radius:999px;
+}
+.service-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.service-body h3{font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;line-height:1.18;margin-bottom:8px}
+.service-body>p{font-size:.9rem;color:var(--ink-soft);margin-bottom:16px}
+.service-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.service-meta li{
+  font-size:.73rem;font-weight:700;color:var(--gold-dark);
+  background:var(--nude-soft);border-radius:999px;padding:5px 11px;
+}
+.service-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid var(--nude-soft);padding-top:18px}
+.price small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.price strong{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:600;line-height:1.1;white-space:nowrap}
+.price span{font-size:.78rem;color:var(--muted);font-weight:600}
+.service-link{
+  background:none;border:none;color:var(--gold-dark);
+  font-size:.85rem;font-weight:800;white-space:nowrap;padding:6px 0;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.service-link:hover{text-decoration:underline}
+.services-note{margin-top:26px;text-align:center;font-size:.87rem;color:var(--muted)}
+.services-note strong{color:var(--gold-dark)}
+@media(min-width:640px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.services-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.service-media{height:170px}}
+
+/* ---------- Sobre ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center}
+.about-media{position:relative;min-width:0}
+.about-photo{width:100%;height:420px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}
+.about-photo-small{
+  position:absolute;right:14px;bottom:-26px;width:44%;height:190px;object-fit:cover;
+  border-radius:18px;border:6px solid var(--bg);box-shadow:var(--shadow-soft);
+}
+.about-copy p{color:var(--ink-soft);margin-bottom:16px;font-size:.99rem}
+.about-copy p strong{color:var(--ink)}
+.about-list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:26px 0 32px}
+.about-list li{display:flex;gap:12px;align-items:flex-start;font-size:.93rem;color:var(--ink-soft)}
+.about-list li strong{color:var(--ink)}
+.check{
+  flex-shrink:0;width:24px;height:24px;border-radius:50%;
+  background:var(--nude-soft);color:var(--gold-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:800;margin-top:1px;
+}
+@media(min-width:640px){.about-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){
+  .about-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:72px}
+  .about-photo{height:540px}
+  .about-photo-small{height:230px;right:-22px}
+}
+
+/* ---------- Especialistas ---------- */
+.team-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.team-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;min-width:0;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.team-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.team-photo{width:100%;height:320px;object-fit:cover;object-position:center 18%}
+.team-body{padding:24px}
+.team-role{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:7px}
+.team-body h3{font-family:"Cormorant Garamond",serif;font-size:1.65rem;font-weight:600;line-height:1.15;margin-bottom:9px}
+.team-body p{font-size:.9rem;color:var(--ink-soft);margin-bottom:16px}
+.team-tags{display:flex;flex-wrap:wrap;gap:8px}
+.team-tags li{font-size:.73rem;font-weight:700;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+@media(min-width:768px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- Planos ---------- */
+.plans-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:stretch}
+.plan-card{
+  background:var(--white);border:1px solid var(--line);border-radius:26px;
+  padding:34px 28px;display:flex;flex-direction:column;min-width:0;position:relative;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.plan-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.plan-card.featured{background:var(--dark);color:var(--champagne);border-color:var(--dark);box-shadow:var(--shadow)}
+.plan-flag{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  padding:8px 16px;border-radius:999px;box-shadow:0 10px 22px rgba(176,138,79,.4);
+}
+.plan-name{font-family:"Cormorant Garamond",serif;font-size:1.8rem;font-weight:600;line-height:1.15;margin-bottom:6px}
+.plan-desc{font-size:.9rem;color:var(--muted);margin-bottom:22px}
+.plan-card.featured .plan-desc{color:#cbb694}
+.plan-price{display:flex;align-items:baseline;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.plan-price strong{font-family:"Cormorant Garamond",serif;font-size:2.6rem;font-weight:600;line-height:1}
+.plan-price span{font-size:.83rem;font-weight:600;color:var(--muted)}
+.plan-card.featured .plan-price span{color:#cbb694}
+.plan-installments{font-size:.82rem;font-weight:700;color:var(--gold-dark);margin-bottom:24px}
+.plan-card.featured .plan-installments{color:var(--gold-light)}
+.plan-list{display:flex;flex-direction:column;gap:12px;margin-bottom:30px;font-size:.92rem;color:var(--ink-soft)}
+.plan-card.featured .plan-list{color:#e8dcc6}
+.plan-list li{display:flex;gap:11px;align-items:flex-start}
+.plan-card .btn{margin-top:auto;width:100%}
+@media(min-width:900px){.plans-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.plan-card.featured{transform:scale(1.03)}.plan-card.featured:hover{transform:scale(1.03) translateY(-5px)}}
+
+/* ---------- Depoimentos ---------- */
+.testimonials-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.testimonial{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px 28px;min-width:0;display:flex;flex-direction:column;
+}
+.testimonial .stars{color:var(--gold);letter-spacing:3px;margin-bottom:16px}
+.testimonial blockquote{
+  font-family:"Cormorant Garamond",serif;font-size:1.32rem;font-weight:500;
+  line-height:1.42;color:var(--ink);margin-bottom:22px;
+}
+.testimonial figcaption{margin-top:auto;display:flex;align-items:center;gap:13px}
+.avatar{
+  width:48px;height:48px;border-radius:50%;flex-shrink:0;object-fit:cover;
+  border:2px solid var(--nude);
+}
+.testimonial figcaption strong{display:block;font-size:.92rem;line-height:1.3}
+.testimonial figcaption span{font-size:.8rem;color:var(--muted);font-weight:600}
+@media(min-width:900px){.testimonials-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- Horários / endereço ---------- */
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.visit-card{
+  border-radius:26px;padding:34px 28px;min-width:0;
+  background:var(--white);border:1px solid var(--line);
+}
+.visit-card.dark{background:linear-gradient(150deg,#32241a,var(--dark));color:var(--champagne);border-color:transparent}
+.visit-card h3{font-family:"Cormorant Garamond",serif;font-size:1.75rem;font-weight:600;margin-bottom:18px}
+.hours li{
+  display:flex;justify-content:space-between;gap:16px;
+  padding:11px 0;border-bottom:1px solid rgba(214,183,124,.22);font-size:.93rem;
+}
+.hours li:last-child{border-bottom:none}
+.hours b{color:#fff;font-weight:700;text-align:right}
+.hours .closed{color:var(--gold-light)}
+.visit-address{font-size:1rem;line-height:1.65;color:var(--ink-soft);margin-bottom:8px}
+.visit-address strong{color:var(--ink);font-size:1.08rem}
+.visit-note{font-size:.9rem;color:var(--muted);margin-bottom:24px}
+.visit-actions{display:flex;flex-wrap:wrap;gap:12px}
+.visit-contact{display:flex;flex-direction:column;gap:10px;font-size:.95rem;color:var(--ink-soft);margin-bottom:24px}
+.visit-contact a{font-weight:700;color:var(--gold-dark)}
+.visit-contact a:hover{text-decoration:underline}
+@media(min-width:900px){.visit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- FAQ ---------- */
+.faq-wrap{max-width:820px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:first-child{border-top:1px solid var(--line)}
+.faq-q{
+  width:100%;background:none;border:none;text-align:left;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:22px 4px;
+  font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:600;color:var(--ink);
+}
+.faq-icon{
+  flex-shrink:0;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--gold-light);color:var(--gold-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Manrope",sans-serif;font-size:1.05rem;font-weight:600;
+  transition:transform .35s ease,background .35s ease,color .35s ease;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--gold);color:#fff;border-color:var(--gold)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 4px 24px;color:var(--ink-soft);font-size:.95rem;max-width:700px}
+
+/* ---------- Agendamento ---------- */
+.booking-section{
+  background:
+    radial-gradient(620px 420px at 100% 0%,rgba(214,183,124,.28),transparent 65%),
+    linear-gradient(180deg,#f3e8d7,#efe0ca);
+}
+.booking-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:start}
+.booking-intro p{color:var(--ink-soft);margin-bottom:24px;max-width:460px}
+.booking-perks{display:flex;flex-direction:column;gap:14px;font-size:.94rem;color:var(--ink-soft)}
+.booking-perks li{display:flex;gap:12px;align-items:flex-start}
+.booking-perks strong{color:var(--ink)}
+.booking-card{
+  background:var(--white);border:1px solid var(--line);border-radius:28px;
+  box-shadow:var(--shadow);padding:28px 22px;min-width:0;
+}
+.booking-progress{margin-bottom:26px}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:11px}
+.progress-top strong{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:600;line-height:1.2}
+.progress-top span{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark);white-space:nowrap}
+.progress-bar{height:6px;border-radius:999px;background:var(--nude-soft);overflow:hidden}
+.progress-fill{height:100%;width:16.66%;border-radius:999px;background:linear-gradient(90deg,var(--gold-light),var(--gold-dark));transition:width .45s ease}
+.step-labels{display:none;justify-content:space-between;margin-top:11px}
+.step-labels li{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.step-labels li.active{color:var(--gold-dark)}
+.step-panel{display:none}
+.step-panel.active{display:block;animation:fadeStep .35s ease}
+@keyframes fadeStep{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step-panel h3{font-size:1rem;font-weight:800;margin-bottom:5px}
+.step-panel .step-hint{font-size:.87rem;color:var(--muted);margin-bottom:18px}
+.choice-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+.choice{
+  width:100%;text-align:left;background:var(--bg);
+  border:1.5px solid var(--line);border-radius:16px;
+  padding:15px 17px;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  transition:border-color .25s ease,background .25s ease,box-shadow .25s ease;
+  min-width:0;
+}
+.choice:hover{border-color:var(--gold-light)}
+.choice.selected{border-color:var(--gold);background:var(--nude-soft);box-shadow:0 0 0 1px var(--gold)}
+.choice-main{min-width:0}
+.choice-main strong{display:block;font-size:.94rem;line-height:1.35}
+.choice-main span{display:block;font-size:.8rem;color:var(--muted);font-weight:600;margin-top:2px}
+.choice-side{flex-shrink:0;text-align:right}
+.choice-side strong{font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-weight:600;white-space:nowrap}
+.choice-side span{display:block;font-size:.72rem;color:var(--muted);font-weight:700}
+.choice-check{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--line);background:var(--white);color:transparent;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+}
+.choice.selected .choice-check{background:var(--gold);border-color:var(--gold);color:#fff}
+.day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.day-btn,.time-btn{
+  border:1.5px solid var(--line);background:var(--bg);border-radius:15px;
+  padding:13px 6px;text-align:center;color:var(--ink);min-width:0;
+  transition:border-color .25s ease,background .25s ease,box-shadow .25s ease;
+}
+.day-btn small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark)}
+.day-btn strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;line-height:1.15}
+.day-btn span{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+.time-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.time-btn{font-weight:800;font-size:.95rem;padding:14px 6px}
+.day-btn:hover,.time-btn:hover{border-color:var(--gold-light)}
+.day-btn.selected,.time-btn.selected{border-color:var(--gold);background:var(--nude-soft);box-shadow:0 0 0 1px var(--gold)}
+.time-btn:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.time-btn:disabled:hover{border-color:var(--line)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.84rem;font-weight:800;margin-bottom:8px}
+.field label span{color:var(--muted);font-weight:600}
+.field input,.field textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);
+  padding:14px 16px;font:inherit;font-size:.96rem;color:var(--ink);
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,183,124,.35)}
+.field input.error{border-color:#b3543f;box-shadow:0 0 0 3px rgba(179,84,63,.16)}
+.form-error{display:none;font-size:.85rem;font-weight:700;color:#a34a36;margin-bottom:14px}
+.form-error.show{display:block}
+.summary-box{background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:20px}
+.summary-box h4{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:600;margin-bottom:14px}
+.summary-row{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.summary-row:last-child{border-bottom:none}
+.summary-row span{color:var(--muted);font-weight:600;flex-shrink:0}
+.summary-row strong{text-align:right;overflow-wrap:anywhere}
+.summary-total{font-size:1rem}
+.summary-total strong{font-family:"Cormorant Garamond",serif;font-size:1.55rem;color:var(--gold-dark)}
+.booking-nav{display:flex;gap:11px;margin-top:26px}
+.booking-nav .btn{flex:1;padding-left:16px;padding-right:16px}
+.booking-nav .btn-back{flex:0 1 132px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none}
+.btn-whatsapp{background:#1f9d55;color:#fff;box-shadow:0 12px 26px rgba(31,157,85,.3)}
+.btn-whatsapp:hover{background:#178548;transform:translateY(-2px)}
+.booking-privacy{margin-top:16px;font-size:.79rem;color:var(--muted);text-align:center}
+@media(min-width:640px){
+  .booking-card{padding:36px 34px}
+  .choice-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .day-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .time-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .step-labels{display:flex}
+}
+@media(min-width:1024px){
+  .booking-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px}
+  .booking-intro{position:sticky;top:calc(var(--header-h) + 28px)}
+}
+
+/* ---------- CTA final ---------- */
+.final-cta{padding-top:0}
+.final-card{
+  position:relative;overflow:hidden;border-radius:30px;
+  background:var(--dark);color:var(--champagne);
+  padding:56px 28px;text-align:center;box-shadow:var(--shadow);
+}
+.final-card::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(520px 320px at 50% -10%,rgba(214,183,124,.38),transparent 65%);
+  pointer-events:none;
+}
+.final-card>*{position:relative}
+.final-card h2{
+  font-family:"Cormorant Garamond",serif;font-weight:500;
+  font-size:clamp(2.1rem,6.5vw,3.2rem);line-height:1.14;
+  max-width:640px;margin:0 auto 16px;
+}
+.final-card h2 em{font-style:italic;color:var(--gold-light)}
+.final-card p{color:#d9c6a8;max-width:520px;margin:0 auto 30px;font-size:.98rem}
+.final-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.final-actions .btn-outline{color:var(--champagne);border-color:var(--gold-light)}
+.final-actions .btn-outline:hover{background:rgba(214,183,124,.14)}
+
+/* ---------- Footer ---------- */
+.footer{background:#1c130c;color:#c9b394;padding-top:64px;padding-bottom:110px}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:38px;margin-bottom:44px}
+.footer .logo-name{color:#f3e7d3}
+.footer-about{font-size:.9rem;margin-top:16px;max-width:320px;line-height:1.65}
+.footer h4{font-size:.74rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);margin-bottom:17px}
+.footer-links{display:flex;flex-direction:column;gap:11px;font-size:.92rem}
+.footer-links a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{
+  border-top:1px solid rgba(214,183,124,.2);padding-top:24px;
+  display:flex;flex-direction:column;gap:8px;font-size:.8rem;color:#9a8468;
+}
+.demo-note{font-size:.74rem;color:#7d6a52}
+@media(min-width:768px){
+  .footer{padding-bottom:44px}
+  .footer-grid{grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}
+  .footer-bottom{flex-direction:row;justify-content:space-between;align-items:center}
+}
+
+/* ---------- CTA fixo mobile ---------- */
+.mobile-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:99;
+  display:flex;gap:10px;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(251,247,241,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  box-shadow:0 -12px 30px rgba(90,63,32,.12);
+}
+.mobile-cta .btn{flex:1;padding-left:12px;padding-right:12px}
+.mobile-cta .btn-whatsapp{flex:0 1 138px}
+@media(min-width:768px){.mobile-cta{display:none}}
+
+/* ---------- Ajustes finos telas pequenas (320px sem overflow) ---------- */
+@media(max-width:639px){
+  .header-actions .btn{display:none}
+  .logo-name{font-size:1.6rem}
+  .mobile-cta .btn{font-size:.85rem;padding-left:10px;padding-right:10px}
+  .mobile-cta .btn-whatsapp{flex:0 1 112px}
+  .choice{padding:14px;gap:10px}
+  .choice-side strong{font-size:1.08rem}
+  .choice-check{width:22px;height:22px}
+  .day-btn small{letter-spacing:.04em}
+  .summary-row{flex-direction:column;gap:2px}
+  .summary-row strong{text-align:left}
+  .hero-card{padding:14px 16px}
+  .final-card{padding:48px 22px}
+}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a class="logo" href="#inicio" aria-label="GLAAM Clinic — início">
+      <span class="logo-name">GLAA<span>M</span></span>
+      <span class="logo-sub">Clinic · São Paulo</span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#servicos">Tratamentos</a>
+      <a href="#sobre">A clínica</a>
+      <a href="#especialistas">Especialistas</a>
+      <a href="#planos">Planos</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-insta" href="https://instagram.com/glaam.clinic" target="_blank" rel="noopener">@glaam.clinic</a>
+      <a class="btn btn-gold btn-sm" href="#agendar">Agendar avaliação</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav container" id="mobileNav" aria-label="Menu">
+    <a href="#servicos">Tratamentos <span aria-hidden="true">→</span></a>
+    <a href="#sobre">A clínica <span aria-hidden="true">→</span></a>
+    <a href="#especialistas">Especialistas <span aria-hidden="true">→</span></a>
+    <a href="#planos">Planos e pacotes <span aria-hidden="true">→</span></a>
+    <a href="#depoimentos">Depoimentos <span aria-hidden="true">→</span></a>
+    <a href="#horarios">Horários e endereço <span aria-hidden="true">→</span></a>
+    <a href="#faq">Dúvidas frequentes <span aria-hidden="true">→</span></a>
+    <a class="btn btn-gold" href="#agendar">Agendar minha avaliação</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Jardins · São Paulo — Estética avançada premium</span>
+      <h1>Beleza natural, precisão clínica e um cuidado que se sente <em>em cada detalhe.</em></h1>
+      <p class="hero-lead">Na GLAAM Clinic, cada protocolo nasce de uma avaliação individual: harmonização facial, bioestimuladores, laser e rituais de pele desenhados para realçar o que você já tem de mais bonito — sem exageros, sem pressa, com resultado elegante.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#agendar">Agendar avaliação</a>
+        <a class="btn btn-outline" href="#servicos">Ver tratamentos</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>9.947</strong><span>seguidores no Instagram</span></div>
+        <div class="stat"><strong>4,9 ★</strong><span>avaliação média das pacientes</span></div>
+        <div class="stat"><strong>+3.200</strong><span>atendimentos realizados</span></div>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1200&auto=format&fit=crop" alt="Paciente recebendo tratamento facial premium na GLAAM Clinic">
+      <span class="hero-badge">Avaliação personalizada</span>
+      <div class="hero-card">
+        <div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p><strong>“Resultado natural e atendimento impecável.”</strong><br>Depoimento recorrente de quem vive a experiência GLAAM.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROVA SOCIAL ================= -->
+<div class="proof" aria-label="Diferenciais da GLAAM Clinic">
+  <div class="container proof-inner">
+    <span class="proof-item"><b>9.947</b> seguidores</span>
+    <span class="proof-dot" aria-hidden="true"></span>
+    <span class="proof-item"><b>4,9</b> de avaliação</span>
+    <span class="proof-dot" aria-hidden="true"></span>
+    <span class="proof-item">Produtos originais e rastreáveis</span>
+    <span class="proof-dot" aria-hidden="true"></span>
+    <span class="proof-item">Protocolos sob medida</span>
+    <span class="proof-dot" aria-hidden="true"></span>
+    <span class="proof-item">Parcelamento em até 6x</span>
+  </div>
+</div>
+
+<!-- ================= SERVIÇOS ================= -->
+<section class="section" id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tratamentos</span>
+      <h2>Protocolos que unem <em>ciência, arte</em> e naturalidade</h2>
+      <p>Toque em um tratamento para iniciar seu agendamento já com ele selecionado. Todos começam com avaliação individual e plano personalizado, sem compromisso.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal" data-service-card="harmonizacao" tabindex="0" role="button" aria-label="Agendar Harmonização Facial Full Face">
+        <div class="service-media">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=900&auto=format&fit=crop" alt="Tratamento de harmonização facial" loading="lazy">
+          <span class="service-tag">Mais procurado</span>
+        </div>
+        <div class="service-body">
+          <h3>Harmonização Facial Full Face</h3>
+          <p>Equilíbrio de proporções, contorno e sustentação com ácido hialurônico premium, respeitando a identidade do seu rosto.</p>
+          <ul class="service-meta"><li>90 min</li><li>Resultado imediato</li><li>Retorno incluso</li></ul>
+          <div class="service-foot">
+            <div class="price"><small>A partir de</small><strong>R$ 2.890</strong> <span>/ sessão</span></div>
+            <button class="service-link" type="button" data-service-btn="harmonizacao">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card reveal" data-service-card="bioestimulador" tabindex="0" role="button" aria-label="Agendar Bioestimulador de Colágeno">
+        <div class="service-media">
+          <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=900&auto=format&fit=crop" alt="Sérum facial premium aplicado em tratamento de bioestimulação" loading="lazy">
+          <span class="service-tag">Firmeza</span>
+        </div>
+        <div class="service-body">
+          <h3>Bioestimulador de Colágeno</h3>
+          <p>Estímulo profundo à produção natural de colágeno para pele mais firme, densa e luminosa ao longo das semanas.</p>
+          <ul class="service-meta"><li>60 min</li><li>Efeito progressivo</li><li>Face e pescoço</li></ul>
+          <div class="service-foot">
+            <div class="price"><small>A partir de</small><strong>R$ 1.990</strong> <span>/ sessão</span></div>
+            <button class="service-link" type="button" data-service-btn="bioestimulador">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card reveal" data-service-card="toxina" tabindex="0" role="button" aria-label="Agendar Toxina Botulínica">
+        <div class="service-media">
+          <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=900&auto=format&fit=crop" alt="Detalhe de beleza e expressão natural" loading="lazy">
+          <span class="service-tag">Expressão leve</span>
+        </div>
+        <div class="service-body">
+          <h3>Toxina Botulínica</h3>
+          <p>Suavização de linhas de expressão da testa, glabela e pés de galinha com aplicação precisa e resultado natural.</p>
+          <ul class="service-meta"><li>40 min</li><li>3 regiões</li><li>Revisão em 15 dias</li></ul>
+          <div class="service-foot">
+            <div class="price"><small>A partir de</small><strong>R$ 1.490</strong> <span>/ aplicação</span></div>
+            <button class="service-link" type="button" data-service-btn="toxina">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card reveal" data-service-card="labial" tabindex="0" role="button" aria-label="Agendar Preenchimento Labial">
+        <div class="service-media">
+          <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?q=80&w=900&auto=format&fit=crop" alt="Detalhe de beleza e lábios naturais" loading="lazy">
+          <span class="service-tag">Naturalidade</span>
+        </div>
+        <div class="service-body">
+          <h3>Preenchimento Labial</h3>
+          <p>Volume, contorno e hidratação na medida certa, com desenho personalizado para lábios elegantes e proporcionais.</p>
+          <ul class="service-meta"><li>50 min</li><li>Anestesia local</li><li>1 ml premium</li></ul>
+          <div class="service-foot">
+            <div class="price"><small>A partir de</small><strong>R$ 1.690</strong> <span>/ sessão</span></div>
+            <button class="service-link" type="button" data-service-btn="labial">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card reveal" data-service-card="skinbooster" tabindex="0" role="button" aria-label="Agendar Skinbooster Premium">
+        <div class="service-media">
+          <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=900&auto=format&fit=crop" alt="Produtos de skincare premium em tons nude" loading="lazy">
+          <span class="service-tag">Glow imediato</span>
+        </div>
+        <div class="service-body">
+          <h3>Skinbooster Premium</h3>
+          <p>Hidratação profunda injetável que devolve viço, elasticidade e aquele brilho saudável de pele bem cuidada.</p>
+          <ul class="service-meta"><li>50 min</li><li>Face completa</li><li>Sem downtime</li></ul>
+          <div class="service-foot">
+            <div class="price"><small>A partir de</small><strong>R$ 1.290</strong> <span>/ sessão</span></div>
+            <button class="service-link" type="button" data-service-btn="skinbooster">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card reveal" data-service-card="laser" tabindex="0" role="button" aria-label="Agendar Rejuvenescimento a Laser">
+        <div class="service-media">
+          <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?q=80&w=900&auto=format&fit=crop" alt="Pele uniforme e luminosa após rejuvenescimento" loading="lazy">
+          <span class="service-tag">Tecnologia</span>
+        </div>
+        <div class="service-body">
+          <h3>Rejuvenescimento a Laser</h3>
+          <p>Uniformização do tom, redução de manchas e poros e estímulo de colágeno com tecnologia de última geração.</p>
+          <ul class="service-meta"><li>60 min</li><li>Manchas e poros</li><li>Recuperação rápida</li></ul>
+          <div class="service-foot">
+            <div class="price"><small>A partir de</small><strong>R$ 890</strong> <span>/ sessão</span></div>
+            <button class="service-link" type="button" data-service-btn="laser">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card reveal" data-service-card="limpeza" tabindex="0" role="button" aria-label="Agendar Limpeza de Pele Premium">
+        <div class="service-media">
+          <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?q=80&w=900&auto=format&fit=crop" alt="Pele luminosa após limpeza de pele premium" loading="lazy">
+          <span class="service-tag">Ritual GLAAM</span>
+        </div>
+        <div class="service-body">
+          <h3>Limpeza de Pele Premium</h3>
+          <p>Extração delicada, peeling suave, máscara calmante e massagem facial em um ritual completo de renovação.</p>
+          <ul class="service-meta"><li>75 min</li><li>Todos os tipos de pele</li><li>Massagem inclusa</li></ul>
+          <div class="service-foot">
+            <div class="price"><small>A partir de</small><strong>R$ 390</strong> <span>/ sessão</span></div>
+            <button class="service-link" type="button" data-service-btn="limpeza">Reservar →</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-card reveal" data-service-card="drenagem" tabindex="0" role="button" aria-label="Agendar Drenagem Linfática Modeladora">
+        <div class="service-media">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=900&auto=format&fit=crop" alt="Massagem de drenagem linfática em ambiente relaxante" loading="lazy">
+          <span class="service-tag">Corpo leve</span>
+        </div>
+        <div class="service-body">
+          <h3>Drenagem Linfática Modeladora</h3>
+          <p>Redução de inchaço e retenção, contorno corporal mais definido e sensação imediata de leveza.</p>
+          <ul class="service-meta"><li>60 min</li><li>Corpo todo</li><li>Pacotes com desconto</li></ul>
+          <div class="service-foot">
+            <div class="price"><small>A partir de</small><strong>R$ 280</strong> <span>/ sessão</span></div>
+            <button class="service-link" type="button" data-service-btn="drenagem">Reservar →</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="services-note">Valores de referência para pagamento via Pix. <strong>Parcelamos em até 6x no cartão</strong> e o plano final é definido na avaliação, de acordo com a sua necessidade.</p>
+  </div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section class="section section-soft" id="sobre">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <img class="about-photo" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200&auto=format&fit=crop" alt="Interior elegante da GLAAM Clinic nos Jardins" loading="lazy">
+      <img class="about-photo-small" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?q=80&w=800&auto=format&fit=crop" alt="Atendimento relaxante e personalizado na GLAAM Clinic" loading="lazy">
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">A clínica</span>
+      <div class="section-head" style="margin-bottom:18px">
+        <h2>Um refúgio de beleza <em>no coração dos Jardins</em></h2>
+      </div>
+      <p>A <strong>GLAAM Clinic</strong> nasceu com uma convicção: estética de alto padrão é aquela que respeita a sua identidade. Em um espaço pensado nos mínimos detalhes — luz suave, aromas exclusivos e atendimento sem pressa —, unimos tecnologia, produtos premium e olhar artístico para resultados que parecem simplesmente você, na sua melhor versão.</p>
+      <p>Com quase <strong>10 mil seguidoras</strong> acompanhando nosso trabalho no Instagram, construímos uma reputação baseada em naturalidade, segurança e acompanhamento próximo antes, durante e depois de cada procedimento.</p>
+      <ul class="about-list">
+        <li><span class="check">✓</span><span><strong>Avaliação individual</strong> com plano de tratamento transparente, sem venda forçada.</span></li>
+        <li><span class="check">✓</span><span><strong>Produtos originais</strong> das principais marcas mundiais, com rastreabilidade completa.</span></li>
+        <li><span class="check">✓</span><span><strong>Equipe especializada</strong> em estética avançada e atualização científica contínua.</span></li>
+        <li><span class="check">✓</span><span><strong>Pós-procedimento próximo</strong>, com retorno programado e canal direto no WhatsApp.</span></li>
+      </ul>
+      <a class="btn btn-dark" href="#especialistas">Conhecer as especialistas</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESPECIALISTAS ================= -->
+<section class="section" id="especialistas">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Especialistas</span>
+      <h2>Quem cuida de você, <em>com nome e olhar próprio</em></h2>
+      <p>Uma equipe enxuta e altamente especializada, para que você seja atendida sempre por quem conhece o seu rosto, a sua pele e a sua história.</p>
+    </div>
+
+    <div class="team-grid">
+      <article class="team-card reveal">
+        <img class="team-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=900&auto=format&fit=crop" alt="Dra. Gabriela Lacerda, biomédica esteta da GLAAM Clinic" loading="lazy">
+        <div class="team-body">
+          <p class="team-role">Biomédica esteta · Fundadora</p>
+          <h3>Dra. Gabriela Lacerda</h3>
+          <p>Especialista em harmonização facial e bioestimuladores, com mais de 8 anos dedicados à estética avançada e formação complementar em anatomia facial aplicada.</p>
+          <ul class="team-tags"><li>Harmonização</li><li>Bioestimuladores</li><li>Lábios</li></ul>
+        </div>
+      </article>
+
+      <article class="team-card reveal">
+        <img class="team-photo" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=900&auto=format&fit=crop" alt="Dra. Amanda Moraes, especialista em estética avançada" loading="lazy">
+        <div class="team-body">
+          <p class="team-role">Estética avançada · Laser</p>
+          <h3>Dra. Amanda Moraes</h3>
+          <p>Referência em rejuvenescimento a laser e qualidade de pele, conduz protocolos de manchas, poros e textura com precisão e segurança.</p>
+          <ul class="team-tags"><li>Laser</li><li>Skinbooster</li><li>Toxina botulínica</li></ul>
+        </div>
+      </article>
+
+      <article class="team-card reveal">
+        <img class="team-photo" src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?q=80&w=900&auto=format&fit=crop" alt="Marina Costa, fisioterapeuta dermatofuncional" loading="lazy">
+        <div class="team-body">
+          <p class="team-role">Fisioterapeuta dermatofuncional</p>
+          <h3>Marina Costa</h3>
+          <p>Especialista em drenagem linfática, pós-procedimento e rituais faciais, é quem garante leveza ao corpo e recuperação tranquila a cada protocolo.</p>
+          <ul class="team-tags"><li>Drenagem</li><li>Limpeza premium</li><li>Pós-procedimento</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANOS ================= -->
+<section class="section section-soft" id="planos">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Planos e pacotes</span>
+      <h2>Cuidado contínuo, <em>com condições especiais</em></h2>
+      <p>Pacotes pensados para quem entende que beleza é constância. Escolha o seu e finalize o agendamento da primeira sessão em menos de um minuto.</p>
+    </div>
+
+    <div class="plans-grid">
+      <article class="plan-card reveal">
+        <h3 class="plan-name">Ritual Glow</h3>
+        <p class="plan-desc">Para manter a pele luminosa e saudável o ano todo.</p>
+        <div class="plan-price"><strong>R$ 990</strong><span>/ pacote</span></div>
+        <p class="plan-installments">ou 3x de R$ 330 sem juros</p>
+        <ul class="plan-list">
+          <li><span class="check">✓</span>3 limpezas de pele premium</li>
+          <li><span class="check">✓</span>2 drenagens linfáticas modeladoras</li>
+          <li><span class="check">✓</span>Avaliação de pele com plano home care</li>
+          <li><span class="check">✓</span>10% off em produtos selecionados</li>
+        </ul>
+        <button class="btn btn-outline" type="button" data-plan="Ritual Glow — R$ 990">Quero o Ritual Glow</button>
+      </article>
+
+      <article class="plan-card featured reveal">
+        <span class="plan-flag">Mais escolhido</span>
+        <h3 class="plan-name">GLAAM Signature</h3>
+        <p class="plan-desc">O protocolo completo de rejuvenescimento natural da casa.</p>
+        <div class="plan-price"><strong>R$ 2.490</strong><span>/ pacote</span></div>
+        <p class="plan-installments">ou 6x de R$ 415 sem juros</p>
+        <ul class="plan-list">
+          <li><span class="check">✓</span>1 sessão de bioestimulador de colágeno</li>
+          <li><span class="check">✓</span>1 skinbooster premium</li>
+          <li><span class="check">✓</span>1 limpeza de pele premium</li>
+          <li><span class="check">✓</span>Retornos e acompanhamento inclusos</li>
+          <li><span class="check">✓</span>Prioridade na agenda das especialistas</li>
+        </ul>
+        <button class="btn btn-gold" type="button" data-plan="GLAAM Signature — R$ 2.490">Quero o Signature</button>
+      </article>
+
+      <article class="plan-card reveal">
+        <h3 class="plan-name">Renovação Total</h3>
+        <p class="plan-desc">Transformação completa de face, com planejamento em etapas.</p>
+        <div class="plan-price"><strong>R$ 4.890</strong><span>/ pacote</span></div>
+        <p class="plan-installments">ou 6x de R$ 815 sem juros</p>
+        <ul class="plan-list">
+          <li><span class="check">✓</span>Harmonização facial full face</li>
+          <li><span class="check">✓</span>Toxina botulínica (3 regiões)</li>
+          <li><span class="check">✓</span>2 sessões de laser de rejuvenescimento</li>
+          <li><span class="check">✓</span>Plano anual de manutenção personalizado</li>
+        </ul>
+        <button class="btn btn-outline" type="button" data-plan="Renovação Total — R$ 4.890">Quero a Renovação Total</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEPOIMENTOS ================= -->
+<section class="section" id="depoimentos">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Depoimentos</span>
+      <h2>Quem viveu a experiência GLAAM, <em>recomenda</em></h2>
+      <p>Avaliação média de 4,9 em centenas de atendimentos — e uma comunidade de 9.947 seguidoras que acompanha cada resultado.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <figure class="testimonial reveal">
+        <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
+        <blockquote>“Fiz harmonização com a Dra. Gabriela e o resultado ficou tão natural que as pessoas só dizem que estou descansada. Exatamente o que eu queria.”</blockquote>
+        <figcaption>
+          <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" alt="Foto de Camila R." loading="lazy">
+          <div><strong>Camila R.</strong><span>Jardins · Harmonização facial</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial reveal">
+        <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
+        <blockquote>“O cuidado começa na recepção e não termina no procedimento. Recebi acompanhamento no WhatsApp por dias. Virei paciente fiel do pacote Signature.”</blockquote>
+        <figcaption>
+          <img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop" alt="Foto de Fernanda M." loading="lazy">
+          <div><strong>Fernanda M.</strong><span>Moema · GLAAM Signature</span></div>
+        </figcaption>
+      </figure>
+
+      <figure class="testimonial reveal">
+        <div class="stars" aria-label="Avaliação 5 de 5">★★★★★</div>
+        <blockquote>“Minha pele mudou depois do laser e do skinbooster: manchas muito mais claras e um viço que maquiagem nenhuma entrega. Ambiente lindo e equipe impecável.”</blockquote>
+        <figcaption>
+          <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="Foto de Juliana T." loading="lazy">
+          <div><strong>Juliana T.</strong><span>Itaim Bibi · Laser + Skinbooster</span></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HORÁRIOS / ENDEREÇO ================= -->
+<section class="section section-soft" id="horarios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Visite-nos</span>
+      <h2>Horários e endereço</h2>
+      <p>Atendemos com hora marcada para preservar a sua privacidade e a qualidade de cada sessão.</p>
+    </div>
+
+    <div class="visit-grid">
+      <div class="visit-card dark reveal">
+        <h3>Horário de funcionamento</h3>
+        <ul class="hours">
+          <li><span>Segunda a sexta</span><b>9h às 20h</b></li>
+          <li><span>Sábado</span><b>9h às 16h</b></li>
+          <li><span>Domingo e feriados</span><b class="closed">Fechado</b></li>
+          <li><span>Avaliações</span><b>Seg. a sáb., com agendamento</b></li>
+        </ul>
+      </div>
+
+      <div class="visit-card reveal">
+        <h3>Onde estamos</h3>
+        <p class="visit-address"><strong>Rua Oscar Freire, 725 — Jardins</strong><br>São Paulo/SP · CEP 01426-001</p>
+        <p class="visit-note">A 5 minutos da estação Oscar Freire do metrô (Linha 4-Amarela). Estacionamento conveniado na mesma rua.</p>
+        <div class="visit-contact">
+          <span>WhatsApp: <a href="https://wa.me/5511987654321" target="_blank" rel="noopener">(11) 98765-4321</a></span>
+          <span>Instagram: <a href="https://instagram.com/glaam.clinic" target="_blank" rel="noopener">@glaam.clinic</a></span>
+          <span>E-mail: <a href="mailto:contato@glaamclinic.com.br">contato@glaamclinic.com.br</a></span>
+        </div>
+        <div class="visit-actions">
+          <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/search/?api=1&query=Rua+Oscar+Freire+725+Jardins+S%C3%A3o+Paulo" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn btn-outline btn-sm" href="#agendar">Agendar visita</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Perguntas de quem <em>está chegando agora</em></h2>
+    </div>
+
+    <div class="faq-wrap reveal">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">A avaliação é gratuita?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Sim. A primeira avaliação é gratuita e sem compromisso: analisamos sua pele e suas proporções, ouvimos seus objetivos e montamos um plano com valores fechados antes de qualquer procedimento.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Os resultados ficam naturais?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Essa é a nossa assinatura. Trabalhamos com quantidades conservadoras, produtos premium e planejamento em etapas, priorizando harmonia e identidade — nunca um rosto “padronizado”.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Preciso de repouso depois dos procedimentos?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>A maioria dos tratamentos permite retorno imediato à rotina. Pequenos inchaços ou marcas podem aparecer por 24 a 72 horas em procedimentos injetáveis; orientamos todos os cuidados e acompanhamos você pelo WhatsApp.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Quais são as formas de pagamento?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Aceitamos Pix, cartões de crédito em até 6x sem juros nos pacotes e transferência. Os valores desta página são de referência via Pix; o investimento final é confirmado na avaliação.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Posso remarcar meu horário?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Claro. Pedimos apenas que avise com pelo menos 12 horas de antecedência pelo WhatsApp, para que possamos oferecer o horário a outra paciente e encontrar o melhor novo momento para você.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Vocês atendem homens?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>Sim. Cerca de um terço dos nossos pacientes são homens, principalmente para toxina botulínica, laser, limpeza de pele e protocolos de firmeza — sempre com desenho pensado para traços masculinos.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENDAMENTO ================= -->
+<section class="section booking-section" id="agendar">
+  <div class="container booking-grid">
+    <div class="booking-intro reveal">
+      <span class="eyebrow">Agendamento online</span>
+      <div class="section-head" style="margin-bottom:16px">
+        <h2>Reserve seu momento <em>em menos de um minuto</em></h2>
+      </div>
+      <p>Escolha o tratamento, a especialista, o dia e o horário. Ao final, confirmamos tudo com você pelo WhatsApp — sem cadastro e sem pagamento antecipado.</p>
+      <ul class="booking-perks">
+        <li><span class="check">✓</span><span><strong>Avaliação gratuita</strong> inclusa antes de qualquer procedimento.</span></li>
+        <li><span class="check">✓</span><span><strong>Confirmação rápida</strong> no WhatsApp em horário comercial.</span></li>
+        <li><span class="check">✓</span><span><strong>Remarcação flexível</strong> com até 12 horas de antecedência.</span></li>
+        <li><span class="check">✓</span><span><strong>Privacidade total:</strong> seus dados são usados só para o agendamento.</span></li>
+      </ul>
+    </div>
+
+    <div class="booking-card reveal" id="bookingCard">
+      <div class="booking-progress">
+        <div class="progress-top">
+          <strong id="progressTitle">Escolha o tratamento</strong>
+          <span id="progressStep">Passo 1 de 6</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <ul class="step-labels" id="stepLabels">
+          <li class="active">Tratamento</li>
+          <li>Especialista</li>
+          <li>Dia</li>
+          <li>Horário</li>
+          <li>Seus dados</li>
+          <li>Resumo</li>
+        </ul>
+      </div>
+
+      <p class="form-error" id="bookingError" role="alert"></p>
+
+      <!-- Passo 1: serviço -->
+      <div class="step-panel active" data-step="1">
+        <h3>Qual tratamento você deseja?</h3>
+        <p class="step-hint">Valores de referência via Pix. O plano final é definido na avaliação gratuita.</p>
+        <div class="choice-grid two" id="serviceChoices"></div>
+      </div>
+
+      <!-- Passo 2: profissional -->
+      <div class="step-panel" data-step="2">
+        <h3>Com quem você prefere ser atendida?</h3>
+        <p class="step-hint">Se não tiver preferência, indicamos a especialista ideal para o seu tratamento.</p>
+        <div class="choice-grid" id="professionalChoices"></div>
+      </div>
+
+      <!-- Passo 3: dia -->
+      <div class="step-panel" data-step="3">
+        <h3>Escolha o melhor dia</h3>
+        <p class="step-hint">Atendemos de segunda a sábado, sempre com hora marcada.</p>
+        <div class="day-grid" id="dayChoices"></div>
+      </div>
+
+      <!-- Passo 4: horário -->
+      <div class="step-panel" data-step="4">
+        <h3>Escolha o horário</h3>
+        <p class="step-hint" id="timeHint">Horários disponíveis para o dia selecionado.</p>
+        <div class="time-grid" id="timeChoices"></div>
+      </div>
+
+      <!-- Passo 5: dados -->
+      <div class="step-panel" data-step="5">
+        <h3>Quase lá — como podemos te chamar?</h3>
+        <p class="step-hint">Usaremos seu nome apenas para confirmar a reserva no WhatsApp.</p>
+        <div class="field">
+          <label for="clientName">Nome completo</label>
+          <input id="clientName" type="text" autocomplete="name" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="clientPhone">Seu WhatsApp <span>(opcional)</span></label>
+          <input id="clientPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20">
+        </div>
+        <div class="field">
+          <label for="clientNote">Alguma observação? <span>(opcional)</span></label>
+          <textarea id="clientNote" maxlength="300"></textarea>
+        </div>
+      </div>
+
+      <!-- Passo 6: resumo -->
+      <div class="step-panel" data-step="6">
+        <h3>Confira sua reserva</h3>
+        <p class="step-hint">Ao confirmar, abriremos o WhatsApp da clínica com tudo preenchido. É só enviar.</p>
+        <div class="summary-box">
+          <h4>Resumo do agendamento</h4>
+          <div id="summaryRows"></div>
+        </div>
+        <a class="btn btn-whatsapp" id="whatsappBtn" href="https://wa.me/5511987654321" target="_blank" rel="noopener" style="width:100%;padding-top:16px;padding-bottom:16px">
+          Confirmar pelo WhatsApp
+        </a>
+        <p class="booking-privacy">Sem pagamento antecipado. A equipe confirma a disponibilidade em horário comercial.</p>
+      </div>
+
+      <div class="booking-nav">
+        <button class="btn btn-outline btn-back" id="backBtn" type="button" disabled>Voltar</button>
+        <button class="btn btn-gold" id="nextBtn" type="button">Continuar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="section final-cta">
+  <div class="container">
+    <div class="final-card reveal">
+      <span class="eyebrow" style="justify-content:center;color:var(--gold-light)">GLAAM Clinic · Jardins, São Paulo</span>
+      <h2>Sua melhor versão começa com <em>uma boa conversa</em></h2>
+      <p>Agende sua avaliação gratuita e descubra, sem compromisso, o plano ideal para a sua pele, o seu rosto e o seu momento.</p>
+      <div class="final-actions">
+        <a class="btn btn-gold" href="#agendar">Agendar avaliação gratuita</a>
+        <a class="btn btn-outline" href="https://instagram.com/glaam.clinic" target="_blank" rel="noopener">Seguir @glaam.clinic</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#inicio" aria-label="GLAAM Clinic — voltar ao início">
+          <span class="logo-name">GLAAM</span>
+          <span class="logo-sub">Clinic · São Paulo</span>
+        </a>
+        <p class="footer-about">Estética avançada premium nos Jardins: harmonização facial, bioestimuladores, laser e rituais de pele com naturalidade, segurança e atendimento sem pressa.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#servicos">Tratamentos</a>
+          <a href="#sobre">A clínica</a>
+          <a href="#especialistas">Especialistas</a>
+          <a href="#planos">Planos e pacotes</a>
+          <a href="#faq">Dúvidas frequentes</a>
+        </nav>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <div class="footer-links">
+          <a href="https://wa.me/5511987654321" target="_blank" rel="noopener">WhatsApp (11) 98765-4321</a>
+          <a href="https://instagram.com/glaam.clinic" target="_blank" rel="noopener">Instagram @glaam.clinic</a>
+          <a href="mailto:contato@glaamclinic.com.br">contato@glaamclinic.com.br</a>
+          <a href="#agendar">Agendar avaliação</a>
+        </div>
+      </div>
+      <div>
+        <h4>Endereço</h4>
+        <div class="footer-links">
+          <span>Rua Oscar Freire, 725 — Jardins</span>
+          <span>São Paulo/SP · CEP 01426-001</span>
+          <span>Seg. a sex. 9h–20h · Sáb. 9h–16h</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> GLAAM Clinic. Todos os direitos reservados.</span>
+      <span class="demo-note">Página demonstrativa criada para apresentação. Valores e disponibilidade sujeitos à confirmação na avaliação.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CTA fixo mobile -->
+<div class="mobile-cta">
+  <a class="btn btn-gold" href="#agendar">Agendar avaliação</a>
+  <a class="btn btn-whatsapp" href="https://wa.me/5511987654321?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20GLAAM%20Clinic%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var WHATSAPP_NUMBER = "5511987654321";
+
+  var SERVICES = [
+    { id: "harmonizacao", name: "Harmonização Facial Full Face", price: 2890, duration: "90 min" },
+    { id: "bioestimulador", name: "Bioestimulador de Colágeno", price: 1990, duration: "60 min" },
+    { id: "toxina", name: "Toxina Botulínica", price: 1490, duration: "40 min" },
+    { id: "labial", name: "Preenchimento Labial", price: 1690, duration: "50 min" },
+    { id: "skinbooster", name: "Skinbooster Premium", price: 1290, duration: "50 min" },
+    { id: "laser", name: "Rejuvenescimento a Laser", price: 890, duration: "60 min" },
+    { id: "limpeza", name: "Limpeza de Pele Premium", price: 390, duration: "75 min" },
+    { id: "drenagem", name: "Drenagem Linfática Modeladora", price: 280, duration: "60 min" }
+  ];
+
+  var PROFESSIONALS = [
+    { id: "gabriela", name: "Dra. Gabriela Lacerda", role: "Biomédica esteta · Harmonização e bioestimuladores" },
+    { id: "amanda", name: "Dra. Amanda Moraes", role: "Estética avançada · Laser e qualidade de pele" },
+    { id: "marina", name: "Marina Costa", role: "Fisioterapeuta dermatofuncional · Drenagem e rituais faciais" },
+    { id: "qualquer", name: "Sem preferência", role: "Indicamos a especialista ideal para o seu tratamento" }
+  ];
+
+  var STEP_TITLES = [
+    "Escolha o tratamento",
+    "Escolha a especialista",
+    "Escolha o dia",
+    "Escolha o horário",
+    "Seus dados",
+    "Confirme sua reserva"
+  ];
+
+  var state = {
+    step: 1,
+    service: null,
+    professional: null,
+    day: null,
+    time: null,
+    plan: null
+  };
+
+  function $(selector, root) { return (root || document).querySelector(selector); }
+  function $$(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
+
+  function formatPrice(value) {
+    return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+  }
+
+  function findService(id) {
+    for (var i = 0; i < SERVICES.length; i++) {
+      if (SERVICES[i].id === id) return SERVICES[i];
+    }
+    return null;
+  }
+
+  function findProfessional(id) {
+    for (var i = 0; i < PROFESSIONALS.length; i++) {
+      if (PROFESSIONALS[i].id === id) return PROFESSIONALS[i];
+    }
+    return null;
+  }
+
+  /* ---------- Header / menu mobile ---------- */
+  var header = $("#header");
+  function onScroll() {
+    if (window.scrollY > 12) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var menuBtn = $("#menuBtn");
+  var mobileNav = $("#mobileNav");
+  menuBtn.addEventListener("click", function () {
+    var open = mobileNav.classList.toggle("open");
+    menuBtn.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  });
+  $$("a", mobileNav).forEach(function (link) {
+    link.addEventListener("click", function () {
+      mobileNav.classList.remove("open");
+      menuBtn.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = $$(".reveal");
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  /* ---------- FAQ acordeão ---------- */
+  $$(".faq-item").forEach(function (item) {
+    var btn = $(".faq-q", item);
+    var answer = $(".faq-a", item);
+    btn.addEventListener("click", function () {
+      var isOpen = item.classList.contains("open");
+      $$(".faq-item.open").forEach(function (other) {
+        other.classList.remove("open");
+        $(".faq-a", other).style.maxHeight = "0px";
+        $(".faq-q", other).setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen) {
+        item.classList.add("open");
+        answer.style.maxHeight = answer.scrollHeight + "px";
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* ---------- Agendamento: construção das opções ---------- */
+  var serviceChoices = $("#serviceChoices");
+  SERVICES.forEach(function (service) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice";
+    btn.setAttribute("data-service-choice", service.id);
+    btn.innerHTML =
+      '<span class="choice-main"><strong>' + service.name + "</strong><span>" + service.duration + " · avaliação gratuita inclusa</span></span>" +
+      '<span class="choice-side"><strong>' + formatPrice(service.price) + "</strong><span>via Pix</span></span>" +
+      '<span class="choice-check" aria-hidden="true">✓</span>';
+    btn.addEventListener("click", function () { selectService(service.id, false); });
+    serviceChoices.appendChild(btn);
+  });
+
+  var professionalChoices = $("#professionalChoices");
+  PROFESSIONALS.forEach(function (pro) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice";
+    btn.setAttribute("data-professional-choice", pro.id);
+    btn.innerHTML =
+      '<span class="choice-main"><strong>' + pro.name + "</strong><span>" + pro.role + "</span></span>" +
+      '<span class="choice-check" aria-hidden="true">✓</span>';
+    btn.addEventListener("click", function () { selectProfessional(pro.id); });
+    professionalChoices.appendChild(btn);
+  });
+
+  var WEEKDAYS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  var MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  var WEEKDAYS_FULL = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+
+  function buildDays() {
+    var wrap = $("#dayChoices");
+    wrap.innerHTML = "";
+    var added = 0;
+    var cursor = new Date();
+    cursor.setHours(0, 0, 0, 0);
+    cursor.setDate(cursor.getDate() + 1);
+    while (added < 10) {
+      if (cursor.getDay() !== 0) {
+        (function (date) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "day-btn";
+          var label = WEEKDAYS[date.getDay()];
+          if (added === 0) label = "amanhã";
+          btn.innerHTML = "<small>" + label + "</small><strong>" + date.getDate() + "</strong><span>" + MONTHS[date.getMonth()] + "</span>";
+          btn.setAttribute("aria-label", WEEKDAYS_FULL[date.getDay()] + ", " + date.getDate() + " de " + MONTHS[date.getMonth()]);
+          btn.addEventListener("click", function () { selectDay(date, btn); });
+          wrap.appendChild(btn);
+        })(new Date(cursor.getTime()));
+        added++;
+      }
+      cursor.setDate(cursor.getDate() + 1);
+    }
+  }
+
+  function buildTimes() {
+    var wrap = $("#timeChoices");
+    wrap.innerHTML = "";
+    if (!state.day) return;
+    var isSaturday = state.day.getDay() === 6;
+    var slots = isSaturday
+      ? ["09:00", "10:00", "11:00", "12:00", "13:30", "14:30", "15:30"]
+      : ["09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"];
+    var seed = state.day.getDate() * 7 + state.day.getMonth() * 13 +
+      (state.professional ? state.professional.length * 3 : 0);
+    slots.forEach(function (slot, index) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "time-btn";
+      btn.textContent = slot;
+      var taken = ((seed + index * 5) % 4 === 0);
+      if (taken) {
+        btn.disabled = true;
+        btn.setAttribute("aria-label", slot + " — horário indisponível");
+      } else {
+        btn.addEventListener("click", function () { selectTime(slot, btn); });
+      }
+      if (state.time === slot && !taken) btn.classList.add("selected");
+      wrap.appendChild(btn);
+    });
+    $("#timeHint").textContent = "Horários de " + formatDay(state.day) + ". Os riscados já estão reservados.";
+  }
+
+  function formatDay(date) {
+    return WEEKDAYS_FULL[date.getDay()] + ", " + date.getDate() + " de " + MONTHS[date.getMonth()];
+  }
+
+  /* ---------- Agendamento: seleções ---------- */
+  function clearError() {
+    var err = $("#bookingError");
+    err.textContent = "";
+    err.classList.remove("show");
+  }
+
+  function showError(message) {
+    var err = $("#bookingError");
+    err.textContent = message;
+    err.classList.add("show");
+  }
+
+  function selectService(id, scrollToBooking) {
+    state.service = id;
+    clearError();
+    $$("[data-service-choice]").forEach(function (btn) {
+      btn.classList.toggle("selected", btn.getAttribute("data-service-choice") === id);
+    });
+    $$("[data-service-card]").forEach(function (card) {
+      card.classList.toggle("selected", card.getAttribute("data-service-card") === id);
+    });
+    if (scrollToBooking) {
+      goToStep(1);
+      document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  function selectProfessional(id) {
+    state.professional = id;
+    clearError();
+    $$("[data-professional-choice]").forEach(function (btn) {
+      btn.classList.toggle("selected", btn.getAttribute("data-professional-choice") === id);
+    });
+    if (state.day) buildTimes();
+  }
+
+  function selectDay(date, btn) {
+    state.day = date;
+    state.time = null;
+    clearError();
+    $$(".day-btn").forEach(function (el) { el.classList.remove("selected"); });
+    btn.classList.add("selected");
+    buildTimes();
+  }
+
+  function selectTime(slot, btn) {
+    state.time = slot;
+    clearError();
+    $$(".time-btn").forEach(function (el) { el.classList.remove("selected"); });
+    btn.classList.add("selected");
+  }
+
+  /* Cards de serviço clicáveis */
+  $$("[data-service-card]").forEach(function (card) {
+    var id = card.getAttribute("data-service-card");
+    card.addEventListener("click", function () { selectService(id, true); });
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectService(id, true);
+      }
+    });
+  });
+
+  /* Planos: registra o pacote e leva ao agendamento */
+  $$("[data-plan]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.plan = btn.getAttribute("data-plan");
+      var note = $("#clientNote");
+      note.value = "Tenho interesse no pacote " + state.plan + ".";
+      goToStep(1);
+      document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  /* ---------- Agendamento: navegação entre passos ---------- */
+  var backBtn = $("#backBtn");
+  var nextBtn = $("#nextBtn");
+
+  function goToStep(step) {
+    state.step = step;
+    clearError();
+    $$(".step-panel").forEach(function (panel) {
+      panel.classList.toggle("active", Number(panel.getAttribute("data-step")) === step);
+    });
+    $("#progressTitle").textContent = STEP_TITLES[step - 1];
+    $("#progressStep").textContent = "Passo " + step + " de 6";
+    $("#progressFill").style.width = (step / 6 * 100) + "%";
+    $("#progressBar").setAttribute("aria-valuenow", String(step));
+    $$("#stepLabels li").forEach(function (label, index) {
+      label.classList.toggle("active", index === step - 1);
+    });
+    backBtn.disabled = step === 1;
+    if (step === 6) {
+      nextBtn.textContent = "Nova reserva";
+      buildSummary();
+    } else if (step === 5) {
+      nextBtn.textContent = "Ver resumo";
+    } else {
+      nextBtn.textContent = "Continuar";
+    }
+  }
+
+  function validateStep(step) {
+    if (step === 1 && !state.service) return "Escolha um tratamento para continuar.";
+    if (step === 2 && !state.professional) return "Escolha uma especialista (ou “Sem preferência”).";
+    if (step === 3 && !state.day) return "Escolha o dia da sua visita.";
+    if (step === 4 && !state.time) return "Escolha um horário disponível.";
+    if (step === 5) {
+      var name = $("#clientName").value.trim();
+      if (name.length < 3) {
+        $("#clientName").classList.add("error");
+        $("#clientName").focus();
+        return "Informe seu nome para confirmarmos a reserva.";
+      }
+      $("#clientName").classList.remove("error");
+    }
+    return null;
+  }
+
+  nextBtn.addEventListener("click", function () {
+    if (state.step === 6) {
+      resetBooking();
+      return;
+    }
+    var error = validateStep(state.step);
+    if (error) {
+      showError(error);
+      return;
+    }
+    goToStep(state.step + 1);
+    $("#bookingCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  backBtn.addEventListener("click", function () {
+    if (state.step > 1) goToStep(state.step - 1);
+  });
+
+  $("#clientName").addEventListener("input", function () {
+    this.classList.remove("error");
+    clearError();
+  });
+
+  function resetBooking() {
+    state.service = null;
+    state.professional = null;
+    state.day = null;
+    state.time = null;
+    state.plan = null;
+    $$("[data-service-choice], [data-professional-choice], [data-service-card]").forEach(function (el) {
+      el.classList.remove("selected");
+    });
+    $("#clientName").value = "";
+    $("#clientPhone").value = "";
+    $("#clientNote").value = "";
+    buildDays();
+    goToStep(1);
+  }
+
+  /* ---------- Resumo + WhatsApp ---------- */
+  function buildSummary() {
+    var service = findService(state.service);
+    var pro = findProfessional(state.professional);
+    var name = $("#clientName").value.trim();
+    var phone = $("#clientPhone").value.trim();
+    var note = $("#clientNote").value.trim();
+
+    var rows = [
+      ["Tratamento", service ? service.name : "—"],
+      ["Especialista", pro ? pro.name : "—"],
+      ["Dia", state.day ? formatDay(state.day) : "—"],
+      ["Horário", state.time || "—"],
+      ["Nome", name || "—"]
+    ];
+    if (state.plan) rows.push(["Pacote de interesse", state.plan]);
+    if (phone) rows.push(["Seu WhatsApp", phone]);
+    if (note) rows.push(["Observação", note]);
+    rows.push(["Investimento estimado", service ? formatPrice(service.price) + " via Pix" : "—"]);
+
+    var html = "";
+    rows.forEach(function (row, index) {
+      var cls = index === rows.length - 1 ? "summary-row summary-total" : "summary-row";
+      html += '<div class="' + cls + '"><span>' + row[0] + "</span><strong>" + escapeHtml(row[1]) + "</strong></div>";
+    });
+    $("#summaryRows").innerHTML = html;
+
+    var lines = [
+      "Olá, GLAAM Clinic! Quero agendar um horário pelo site.",
+      "",
+      "Tratamento: " + (service ? service.name : ""),
+      "Especialista: " + (pro ? pro.name : ""),
+      "Dia: " + (state.day ? formatDay(state.day) : ""),
+      "Horário: " + (state.time || ""),
+      "Nome: " + name
+    ];
+    if (state.plan) lines.push("Pacote de interesse: " + state.plan);
+    if (phone) lines.push("Meu WhatsApp: " + phone);
+    if (note) lines.push("Observação: " + note);
+    if (service) lines.push("Investimento estimado: " + formatPrice(service.price) + " (via Pix)");
+    lines.push("", "Podem confirmar a disponibilidade, por favor?");
+
+    $("#whatsappBtn").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* ---------- Inicialização ---------- */
+  buildDays();
+  goToStep(1);
+  $("#year").textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
